@@ -65,7 +65,8 @@ A full stack online bookstore built with Java, Spring Boot and PostgreSQL.
 
 ## Screenshots
 
-(add screenshots here)
+<img width="1919" height="940" alt="image" src="https://github.com/user-attachments/assets/21425298-d091-4c96-852e-adb3b4cf8781" />
+
 
 ## Author
 

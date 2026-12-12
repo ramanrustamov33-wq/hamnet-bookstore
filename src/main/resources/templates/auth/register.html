@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Qeydiyyat</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+    <section class="section">
+        <div class="container" style="max-width: 500px;">
+            <div class="card">
+                <!-- Başlığı da azərbaycanca etdim -->
+                <h2 style="text-align: center; margin-bottom: 2rem;">Hesabınızı yaradın</h2>
+
+                <form th:object="${registerDto}" method="post">
+
+                    <div class="form-group">
+                        <label class="form-label" for="firstname">Ad</label>
+                        <input th:field="*{firstName}" type="text" id="firstname" class="form-input" placeholder="Adınızı daxil edin" required>
+                        <div style="color:red" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="lastname">Soyad</label>
+                        <input th:field="*{lastName}" type="text" id="lastname" class="form-input" placeholder="Soyadınızı daxil edin" required>
+                        <div style="color:red" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">E-poçt</label>
+                        <input th:field="*{email}" type="email" id="email" class="form-input" placeholder="E-poçt ünvanınızı daxil edin" required>
+                        <div style="color:red" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">Şifrə</label>
+                        <input th:field="*{password}" type="password" id="password" class="form-input" placeholder="Şifrə yaradın" required>
+                        <div style="color:red" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="confirm-password">Şifrəni təsdiqləyin</label>
+                        <input name="confirmPassword" type="password" id="confirm-password" class="form-input" placeholder="Şifrəni təkrar daxil edin" required>
+                    </div>
+
+                    <!-- Publisher-only fields -->
+                    <div id="publisher-fields" style="display: none;">
+                        <div class="form-group">
+                            <label class="form-label" for="company-name">Şirkət Adı</label>
+                            <input type="text" id="company-name" class="form-input" placeholder="Şirkətinizin adını daxil edin">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" class="checkbox-input" required>
+                            <label for="terms" class="form-label" style="margin: 0;">
+                                <a href="#">İstifadə qaydaları</a> və <a href="#">Məxfilik siyasəti</a> ilə razıyam
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                        Hesab yarat
+                    </button>
+                </form>
+
+                <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                    <p class="text-muted">Artıq hesabınız var?</p>
+                    <a href="/login" class="btn btn-outline" style="width: 100%; margin-top: 1rem;">
+                        Daxil ol
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

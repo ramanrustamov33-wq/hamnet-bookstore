@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title  layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Title</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+    <main class="container">
+        <br>
+        <nav class="breadcrumb">
+            <a href="/">Ana səhifə</a>
+            <span class="separator">/</span>
+            <span>Kitab detalı</span>
+        </nav>
+        <br>
+        <section class="product-view">
+            <div class="product-left">
+                <div class="main-img-container" style="width: 400px; height: 500px;">
+                    <img th:src="${product.photoUrl}" alt="Kitab" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+            </div>
+            <div class="product-right">
+                <h1  th:text="${product.name}" class="item-title">Qanunsuz əməliyyat</h1>
+                <a th:href="@{'/authors/' + ${product.authorId}}" th:text="${product.authorName}" class="item-author">Elxan Elatlı</a>
+                <div class="promo-banner">
+                    <i class="fa-solid fa-ticket"></i>
+                    <div class="promo-text">
+                        <strong>Onlayn sifarişlərə özəl –Endirim</strong>
+                        <p>Aksiya haqqında ətraflı məlumat</p>
+                    </div>
+                </div>
+
+                <div class="price-container">
+<span th:if="${product.discount != null && product.discount > 0}"
+      th:text="${product.discount + ' ₼'}"
+      class="current-price"></span>
+
+                    <span th:unless="${product.discount != null && product.discount > 0}"
+                          th:text="${product.price + ' ₼'}"
+                          class="current-price"></span>
+
+                    <span th:if="${product.discount != null && product.discount > 0}"
+                          th:text="${product.price + ' ₼'}"
+                          class="old-price"></span>                </div>
+
+                <div class="action-buttons">
+                    <!-- Stokda varsa -->
+                    <form th:if="${product.available}" method="post" action="/addToCart" id="cart-form-${product.id}">
+                        <input name="productId" type="hidden" th:value="${product.id}">
+                        <input name="quantity" type="hidden" value="1">
+                        <button class="add-to-cart-btn" type="submit">Səbətə əlavə et</button>
+                    </form>
+                    <!-- Stokda yoxdursa -->
+                    <div th:unless="${product.available}"
+                         style="background-color: #fdecea; border: 1px solid #f5c6cb; color: #842029; padding: 14px 18px; border-radius: 8px; display: flex; align-items: center; gap: 10px; font-weight: 600;">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        Təəssüf ki, bu məhsul hazırda stokda yoxdur.
+                    </div>
+                    <br>
+                    <button class="wishlist-btn" th:data-id="${product.id}" title="Sevimlilərə əlavə et" style="display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-regular fa-heart"></i>
+                        <span>Seçilmiş</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div class="tabs-nav">
+            <button class="tab-link active" data-target="desc">Təsvir</button>
+            <button class="tab-link" data-target="specs">Xüsusiyyəti</button>
+            <button class="tab-link" data-target="reviews">İstifadəçi rəyləri</button>
+            <button class="tab-link" data-target="shipping">Çatdırılma</button>
+        </div>
+
+        <div class="tabs-content">
+            <div id="desc" class="tab-content active">
+                <p th:text="${product.description}">Elxan Elatlının bu detektiv romanı gərgin süjet xətti ilə oxucunu sona qədər həyacanda saxlayır.</p>
+            </div>
+            <div id="specs" class="tab-content">
+                <ul class="specs-list">
+                    <li><strong>Müəllif:</strong>
+                        <a th:if="${product.authorId != null}"
+                           th:href="@{'/authors/' + ${product.authorId}}"
+                           th:text="${product.authorName}">Elxan Elatlı</a>
+                        <span th:unless="${product.authorId != null}" th:text="${product.authorName}">Elxan Elatlı</span>
+                    </li>
+                    <li><strong>Səhifə sayı:</strong> <span th:text="${product.pageCount}">1</span></li>
+                    <li th:if="${product.language != null}">
+                        <strong>Dil:</strong> <span th:text="${product.language.name}"></span>
+                    </li>
+                    <li><strong>Cild:</strong>  Yumşaq   </li>
+                </ul>
+            </div>
+            <div id="reviews" class="tab-content">
+                <!-- 1. Mövcud Rəylərin Siyahısı -->
+                <h3 style="color: #232f3e; margin-bottom: 20px;">Məhsul haqqında rəylər</h3>
+
+                <div th:if="${product.comments != null && !product.comments.isEmpty()}">
+                    <div th:each="comment : ${product.comments}"
+                         style="border-bottom: 1px solid #eee; margin-bottom: 20px; padding-bottom: 15px; display: flex; gap: 15px;">
+
+                        <!-- Avatar (Sadə hərflə) -->
+                        <div style="width: 45px; height: 45px; flex-shrink: 0; background: #e0e0e0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #555;">
+                            <span th:text="${#strings.substring(comment.username, 0, 1)}">A</span>
+                        </div>
+
+                        <div style="flex-grow: 1;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <strong th:text="${comment.username}">İstifadəçi Adı</strong>
+                                    <a th:if="${comment.user != null && #authentication.name == comment.user.email}"
+                                       th:href="@{/comment/delete/{id}(id=${comment.id})}"
+                                       onclick="return confirm('Bu şərhi silmək istədiyinizə əminsiniz?');"
+                                       style="color: red; font-size: 0.85rem; text-decoration: none;">
+                                        <i class="fa-solid fa-trash"></i> Sil
+                                    </a>
+                                </div>
+                                <span style="font-size: 0.8rem; color: #888; white-space: nowrap;" th:text="${#temporals.format(comment.createdAt, 'dd.MM.yyyy')}">Tarix</span>
+                            </div>
+
+                            <!-- Ulduzlar -->
+                            <div style="color: #f39c12; margin: 5px 0;">
+                    <span th:each="i : ${#numbers.sequence(1, 5)}">
+                        <i th:class="${i <= comment.rating} ? 'fa-solid fa-star' : 'fa-regular fa-star'"></i>
+                    </span>
+                            </div>
+
+                            <p style="margin-top: 5px; color: #333;" th:text="${comment.comment}">Rəy mətni...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rəy yoxdursa -->
+                <div th:if="${product.comments == null || product.comments.isEmpty()}">
+                    <p>Bu məhsul üçün hələlik rəy yoxdur.</p>
+                </div>
+
+                <hr style="margin: 30px 0;">
+
+                <!-- Yeni Rəy Forması -->
+                <h4 style="color: #232f3e;">Rəy bildirin</h4>
+                <form th:action="@{/comment/add}" method="post" style="margin-top: 15px; max-width: 500px;">
+                    <input type="hidden" name="productId" th:value="${product.id}">
+
+                    <!-- İstifadəçi adı -->
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label style="font-weight: bold;">Adınız:</label>
+                        <input type="text" name="displayName" class="form-control" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px;">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label style="font-weight: bold;">Qiymətləndirmə:</label>
+                        <select name="rating" id="rating-select" style="display:none;">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5" selected>5</option>
+                        </select>
+
+                        <!-- Bura ulduzların görünəcəyi yerdir -->
+                        <div id="star-rating" style="color: #f39c12; font-size: 24px; cursor: pointer;">
+                            <i class="fa-regular fa-star" data-value="1"></i>
+                            <i class="fa-regular fa-star" data-value="2"></i>
+                            <i class="fa-regular fa-star" data-value="3"></i>
+                            <i class="fa-regular fa-star" data-value="4"></i>
+                            <i class="fa-regular fa-star" data-value="5"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+            <textarea name="comment" class="form-control" placeholder="Rəyinizi buraya yazın..." required
+                      style="width: 100%; height: 100px; padding: 10px; border-radius: 5px; border: 1px solid #ccc;"></textarea>
+                    </div>
+
+                    <button type="submit"
+                            style="background-color: #00838f; color: white; border: none; padding: 10px 30px; margin-top: 10px; cursor: pointer; border-radius: 5px; font-weight: bold;">
+                        Rəyi Göndər
+                    </button>
+                </form>
+            </div>
+            <div id="shipping" class="tab-content">
+                <p>Bakı daxili 24 saat ərzində çatdırılma mövcuddur.</p>
+            </div>
+        </div>
+    </main>
+</main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title  layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Title</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+
+    <main class="wishlist-container">
+        <div class="container">
+            <h1 class="page-title">Sevimlilərim</h1>
+
+            <div class="wishlist-wrapper">
+                <div th:each="item : ${wishlistItems}" class="wishlist-item">
+                    <div class="item-info">
+                        <img th:src="${item.product.photoUrl}" alt="kitab">
+                        <div class="item-details">
+                            <h3 th:text="${item.product.name}">Kitab Adı</h3>
+                            <p th:text="${item.product.authorName}">Müəllif</p>
+                            <p th:text="${item.product.price} + ' AZN'" class="price">Qiymət</p>
+                        </div>
+                    </div>
+
+                    <div class="item-actions">
+                        <form action="/addToCart" method="post">
+                            <input type="hidden" name="productId" th:value="${item.product.id}">
+                            <input type="hidden" name="quantity" value="1">
+                            <button type="submit" class="add-to-cart-btn">Səbətə at</button>
+                        </form>
+
+                        <form action="/wishlist/remove" method="post">
+                            <input type="hidden" name="wishlistId" th:value="${item.id}">
+                            <button type="submit" class="remove-btn">Sil</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div th:if="${wishlistItems.isEmpty()}" class="empty-wishlist">
+                    <p>Sevimlilər siyahınız hələlik boşdur.</p>
+                    <a href="/" class="go-shop-btn">Alış-verişə davam et</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</main>
+</body>
+</html>

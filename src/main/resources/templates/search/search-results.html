@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Axtarış Nəticələri</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+    <section style="padding: 2rem 0;">
+        <div class="container">
+            <h1 style="margin-bottom: 1.5rem;">
+                <span th:text="'&quot;' + ${query} + '&quot;'"></span> üzrə axtarış nəticələri
+            </h1>
+
+            <div class="product-grid" th:if="${products != null and !products.isEmpty()}">
+                <div th:each="product : ${products}" class="product-card">
+
+                    <div class="product-image">
+                        <span th:if="${product.discount != null && product.discount > 0 && product.price != null && product.price > 0}"
+                              th:text="'-' + ${#numbers.formatInteger(((product.price - product.discount) / product.price) * 100, 1)} + '%'"
+                              style="position: absolute; top: 10px; left: 10px; background-color: #e74c3c; color: white; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; z-index: 2;">
+                        </span>
+
+                        <img th:src="${product.photoUrl}" th:alt="${product.name}">
+                        <div class="product-actions">
+                            <button class="wishlist-btn" th:data-id="${product.id}" title="Sevimlilərə əlavə et">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                            <a th:href="@{'/product/' + ${product.slug}}">
+                                <button title="Sürətli baxış">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="product-info">
+                        <p th:text="${product.categoryName}" class="product-category"></p>
+                        <h3 th:text="${product.name}" class="product-title"></h3>
+                        <p th:text="${product.authorName}" class="product-author"></p>
+
+                        <div class="product-footer">
+                            <div class="price-box">
+                                <span th:if="${product.discount != null && product.discount > 0}"
+                                      th:text="${product.discount + ' ₼'}"
+                                      class="current-price"></span>
+
+                                <span th:unless="${product.discount != null && product.discount > 0}"
+                                      th:text="${product.price + ' ₼'}"
+                                      class="current-price"></span>
+
+                                <span th:if="${product.discount != null && product.discount > 0}"
+                                      th:text="${product.price + ' ₼'}"
+                                      class="old-price"></span>
+                            </div>
+                            <form method="post" th:action="@{/addToCart}">
+                                <input name="productId" type="hidden" th:value="${product.id}">
+                                <input name="quantity" type="hidden" value="1">
+
+                                <button class="add-to-cart-icon" title="Səbətə at" type="submit">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p th:if="${products == null or products.isEmpty()}">Nəticə tapılmadı.</p>
+        </div>
+    </section>
+</main>
+</body>
+</html>

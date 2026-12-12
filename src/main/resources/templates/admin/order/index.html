@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{admin/layout}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Sifarişlər</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <div th:if="${successMessage}" style="background-color:#d4edda; color:#155724; padding:12px 16px; border-radius:6px; margin-bottom:1rem;">
+        <span th:text="${successMessage}"></span>
+    </div>
+    <div th:if="${errorMessage}" style="background-color:#f8d7da; color:#721c24; padding:12px 16px; border-radius:6px; margin-bottom:1rem;">
+        <span th:text="${errorMessage}"></span>
+    </div>
+
+    <table class="table">
+        <thead style="background-color: #232f3e; color: white;">
+        <tr>
+            <th>#</th><th>Məhsul</th><th>İstifadəçi</th><th>Tarix</th>
+            <th>Miqdar</th><th>Qiymət</th><th>Status</th><th>Dəyiş</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="order, i : ${orders}">
+            <td th:text="${i.count}">1</td>
+            <td th:text="${order.frozenProductName}">Kitab</td>
+            <td th:text="${order.user != null ? order.user.email : '-'}">email</td>
+            <td th:text="${#dates.format(order.purchaseDate, 'dd.MM.yyyy HH:mm')}">Tarix</td>
+            <td th:text="${order.quantity}">1</td>
+            <td th:text="${#numbers.formatDecimal(order.price, 1, 2)} + ' ₼'">0.00 ₼</td>
+            <td th:switch="${order.status.name()}">
+                <span th:case="'PROCESSING'">Hazırlanır</span>
+                <span th:case="'SHIPPED'">Yolda</span>
+                <span th:case="'DELIVERED'">Çatdırıldı</span>
+                <span th:case="*" th:text="${order.status}"></span>
+            </td>
+            <td>
+                <form th:action="@{/dashboard/order/status/{id}(id=${order.id})}" method="post" style="display:flex; gap:8px;">
+                    <select name="status">
+                        <option th:each="s : ${statuses}" th:value="${s}" th:selected="${s == order.status}"
+                                th:text="${s.name() == 'PROCESSING' ? 'Hazırlanır' : (s.name() == 'SHIPPED' ? 'Yolda' : 'Çatdırıldı')}"></option>
+                    </select>
+                    <button type="submit" style="background-color:#008080; color:white; border:none; padding:5px 12px; border-radius:4px;">Yenilə</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

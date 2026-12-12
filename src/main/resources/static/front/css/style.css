@@ -1,0 +1,2696 @@
+/* Ümumi tənzimləmələr */
+:root {
+    --primary-color: #008489; /* Libraff tili */
+    --secondary-color: #2d3436;
+    --accent-color: #e67e22;
+    --bg-light: #f8f9fa;
+    --text-dark: #2c3e50;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Top Bar */
+.top-bar {
+    background: var(--secondary-color);
+    color: var(--white);
+    padding: 8px 0;
+    font-size: 13px;
+}
+
+.top-bar .container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.lang-selector a {
+    color: #ccc;
+    text-decoration: none;
+    margin-left: 10px;
+}
+
+.lang-selector a.active {
+    color: var(--white);
+    font-weight: bold;
+}
+
+/* Header */
+.main-header {
+    background: var(--white);
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.main-header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo a {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.search-box {
+    flex: 0 1 500px;
+    display: flex;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 20px;
+    border: 2px solid #eee;
+    border-radius: 25px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-box input:focus {
+    border-color: var(--primary-color);
+}
+
+.search-box button {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    background: var(--primary-color);
+    border: none;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.user-actions a {
+    text-decoration: none;
+    color: var(--text-dark);
+    margin-left: 20px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+}
+
+.user-actions i {
+    font-size: 20px;
+    margin-bottom: 3px;
+    color: var(--primary-color);
+}
+
+/* Navigation */
+.nav-menu ul li a {
+    display: block;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: var(--text-dark);
+
+    /* Loqo üslubuna uyğunlaşdırma */
+    font-family: 'Arial', 'Helvetica', sans-serif; /* Loqodakı kimi təmiz, sans-serif şrift */
+    font-weight: 700; /* Şrifti bir az daha qalın etdik (logodakı kimi) */
+    text-transform: uppercase; /* Loqodakı kimi böyük hərflərlə yazılmasını istəsən */
+    letter-spacing: 0.5px; /* Hərflər arası boşluq (loqonun modern görünüşü üçün) */
+
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-menu ul li a:hover {
+    color: #00838f; /* Loqodakı o tünd firuzəyi (teal) rəng */
+}
+/* Slider */
+/* ==========================================================================
+   HAMNET HERO SLIDER - FINAL & STABLE VERSION
+   ========================================================================== */
+
+   .hero-slider {
+    position: relative;
+    max-width: 1200px; /* Ali & Nino-da olduğu kimi mərkəzləşmiş en */
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 12px;
+    padding: 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: 400px; /* Banner hündürlüyü */
+    background-color: #f5f5f5;
+}
+
+/* Slaydların üst-üstə düzülməsi */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none; /* JS ilə idarə olunur */
+    text-decoration: none; /* Link xəttini silir */
+}
+
+.slide.active {
+    display: block;
+    animation: fadeEffect 0.8s ease-in-out;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Şəkli əzmir, sahəni tam doldurur */
+    display: block;
+}
+
+/* Keçid Oxları (Prev/Next) */
+.prev-btn, .next-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.prev-btn:hover, .next-btn:hover {
+    background: #ffffff;
+    transform: translateY(-50%) scale(1.1);
+    color: #e74c3c;
+}
+
+.prev-btn { left: 20px; }
+.next-btn { right: 20px; }
+
+/* Nöqtələr (Dots) - Ali & Nino Stili */
+.slider-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100; /* Şəkillərin üstündə olması üçün mütləqdir */
+    display: flex;
+    gap: 10px;
+    pointer-events: auto !important; /* Klikləməni məcburi aktiv edir */
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    cursor: pointer !important;
+    transition: all 0.3s ease;
+}
+
+.dot:hover {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.dot.active {
+    background: #e74c3c; /* HAMNET-in vurğulanan qırmızı/narıncı tonu */
+    width: 25px; /* Aktiv olanda uzanma effekti */
+    border-radius: 10px;
+}
+
+/* Keçid effekti */
+@keyframes fadeEffect {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+/* Mobil Uyğunluq (Responsive) */
+@media (max-width: 768px) {
+    .slider-container {
+        height: 250px; /* Mobil cihazlarda daha kiçik hündürlük */
+    }
+    
+    .prev-btn, .next-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+}
+/* Product Card */
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 40px 0 20px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    position: relative;
+    transition: 0.3s;
+    border: 1px solid #f0f0f0;
+}
+
+.product-card:hover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.product-image img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+}
+
+.product-info {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.author {
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+.title {
+    font-size: 15px;
+    margin: 5px 0;
+    height: 40px;
+    overflow: hidden;
+}
+
+.price {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.add-to-cart {
+    width: 100%;
+    padding: 10px;
+    background: none;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-to-cart:hover {
+    background: var(--primary-color);
+    color: white;
+}
+/* Cart Page Styles */
+.cart-page {
+    padding: 40px 20px;
+}
+
+.page-title {
+    margin-bottom: 30px;
+    font-size: 28px;
+    color: var(--secondary-color);
+}
+
+.cart-wrapper {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+.cart-items {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.item-img img {
+    width: 80px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 20px;
+}
+
+.item-details {
+    flex: 1;
+}
+
+.item-title {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.item-author {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 8px;
+}
+
+.item-price {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Quantity Controls */
+.item-quantity {
+    display: flex;
+    align-items: center;
+    margin: 0 30px;
+}
+
+.qty-btn {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ddd;
+    background: #fff;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 18px;
+}
+
+.item-quantity input {
+    width: 40px;
+    text-align: center;
+    border: none;
+    font-weight: bold;
+}
+
+.item-total {
+    width: 100px;
+    font-weight: bold;
+    font-size: 16px;
+    text-align: right;
+}
+
+.remove-item {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    cursor: pointer;
+    margin-left: 20px;
+    font-size: 18px;
+}
+
+/* Summary Sidebar */
+.summary-box {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 20px;
+}
+
+.summary-box h3 {
+    margin-bottom: 20px;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.total {
+    font-size: 20px;
+    margin-top: 15px;
+}
+
+.free-shipping {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 20px 0;
+    transition: 0.3s;
+}
+
+.checkout-btn:hover {
+    background: #006b6f;
+}
+
+.promo-code {
+    display: flex;
+    gap: 5px;
+}
+
+.promo-code input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.promo-code button {
+    padding: 10px;
+    border: 1px solid var(--secondary-color);
+    background: var(--secondary-color);
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+@media (max-width: 992px) {
+    .cart-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+/* Login.css */
+/* =========================
+   LOGIN PAGE
+========================= */
+
+.section {
+    padding: 70px 15px;
+    background: #f5f7fb;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+}
+
+.card {
+    background: var(--white);
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 45px 40px;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+    border: 1px solid #ececec;
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    color: var(--secondary-color);
+    font-size: 32px;
+    font-weight: 700;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.form-input {
+    width: 100%;
+    height: 54px;
+    border: 1px solid #dcdcdc;
+    border-radius: 12px;
+    padding: 0 16px;
+    font-size: 15px;
+    background: #fff;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.form-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(0, 132, 137, 0.12);
+}
+
+.form-input::placeholder {
+    color: #9aa0a6;
+}
+
+/* =========================
+   FLEX OPTIONS
+========================= */
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.flex-between a {
+    font-size: 14px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.flex-between a:hover {
+    opacity: 0.8;
+}
+
+/* =========================
+   CHECKBOX
+========================= */
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+    height: 54px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    opacity: 0.93;
+}
+
+.btn-outline {
+    border: 1px solid var(--primary-color);
+    background: transparent;
+    color: var(--primary-color);
+}
+
+.btn-outline:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* =========================
+   FOOTER TEXT
+========================= */
+
+.text-muted {
+    color: #7f8c8d;
+    font-size: 14px;
+}
+
+/* =========================
+   LOGIN BOTTOM AREA
+========================= */
+
+.card .bottom-auth {
+    text-align: center;
+    margin-top: 35px;
+    padding-top: 30px;
+    border-top: 1px solid #ececec;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 768px) {
+
+    .section {
+        padding: 40px 15px;
+    }
+
+    .card {
+        padding: 35px 22px;
+    }
+
+    .card h2 {
+        font-size: 26px;
+        margin-bottom: 28px;
+    }
+
+    .form-input,
+    .btn {
+        height: 50px;
+    }
+
+    .flex-between {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/* register */
+/* =========================
+   REGISTER PAGE STYLES
+========================= */
+
+.login-page,
+.section {
+    padding: 60px 0;
+    background: #f5f7fb;
+    min-height: 100vh;
+}
+
+.card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+    border: 1px solid #ececec;
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card h2 {
+    color: #232f3e;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.auth-form {
+    margin-top: 20px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #232f3e;
+}
+
+.form-input {
+    width: 100%;
+    height: 52px;
+    border: 1px solid #dcdcdc;
+    border-radius: 12px;
+    padding: 0 16px;
+    font-size: 15px;
+    background: #fff;
+    transition: 0.3s ease;
+    outline: none;
+}
+
+.form-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.12);
+}
+
+.form-input::placeholder {
+    color: #999;
+}
+
+/* =========================
+   CHECKBOX
+========================= */
+
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.checkbox-input {
+    margin-top: 4px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary-color);
+}
+
+.checkbox-group a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.checkbox-group a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+    height: 52px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    opacity: 0.92;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* =========================
+   ERROR MESSAGE
+========================= */
+
+.form-group div[style*="color:red"] {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* =========================
+   LOGIN SECTION
+========================= */
+
+.text-muted {
+    color: #777;
+    font-size: 14px;
+}
+
+/* =========================
+   PHONE INPUT
+========================= */
+
+input[type="tel"] {
+    letter-spacing: 1px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 768px) {
+
+    .section {
+        padding: 30px 15px;
+    }
+
+    .card {
+        padding: 30px 20px;
+    }
+
+    .card h2 {
+        font-size: 26px;
+    }
+
+    .form-input,
+    .btn {
+        height: 48px;
+    }
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.main-footer {
+    background: #fdfdfd;
+    padding: 60px 0 20px;
+    margin-top: 50px;
+    border-top: 1px solid #eee;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-logo a {
+    font-size: 28px;
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--secondary-color);
+}
+
+.footer-logo span {
+    color: var(--primary-color);
+}
+
+.brand-col p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links a {
+    width: 35px;
+    height: 35px;
+    background: #f0f0f0;
+    color: var(--secondary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.footer-col h4 {
+    color: var(--secondary-color);
+    font-size: 18px;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.footer-col h4::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 30px;
+    height: 2px;
+    background: var(--primary-color);
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    text-decoration: none;
+    color: #666;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: var(--primary-color);
+    padding-left: 5px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: #666;
+    font-size: 14px;
+}
+
+.contact-item i {
+    color: var(--primary-color);
+    width: 20px;
+}
+
+.payment-methods {
+    margin-top: 20px;
+    font-size: 30px;
+    color: #ccc;
+    display: flex;
+    gap: 10px;
+}
+
+@media(max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #999;
+    font-size: 13px;
+}
+
+.dev-info a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Responsive Footer */
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}/* Back to Top Button */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--primary-color);
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    display: none; /* JS ilə görünəcək */
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 1000;
+    transition: 0.3s;
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px);
+    background: var(--secondary-color);
+}
+
+/* Mobil üçün Accordion Stili */
+@media (max-width: 768px) {
+    .footer-col ul {
+        display: none; /* Mobildə gizlət */
+        padding-top: 10px;
+    }
+    
+    .footer-col.active ul {
+        display: block; /* Klikləyəndə göstər */
+    }
+    
+    .footer-col h4 {
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .footer-col h4::after {
+        content: '+'; /* Yanına bir işarə qoyaq */
+        font-size: 20px;
+        position: static;
+        height: auto;
+        width: auto;
+        background: none;
+    }
+    
+    .footer-col.active h4::after {
+        content: '-';
+    }
+}
+/* Kataloq Düyməsi */
+.cat-toggle-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.cat-toggle-btn:hover {
+    background-color: #006a73;
+}
+
+/* Şaquli Menyu */
+.vertical-menu {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    margin-top: 5px;
+    min-width: 220px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.menu-item a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-family: 'Arial', sans-serif;
+    transition: 0.3s;
+}
+
+.menu-item a:hover {
+    background-color: #f9f9f9;
+    color: var(--primary-color);
+}
+
+/* Alt menyu */
+.submenu a {
+    padding-left: 35px !important;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+/* Sidebar Filters */
+.filters-sidebar {
+    flex: 0 0 250px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    height: fit-content;
+}
+
+.filter-group {
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.filter-group h4 {
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.filter-group ul {
+    list-style: none;
+}
+
+.filter-group ul li {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.filter-group label {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.price-inputs {
+    display: flex;
+    gap: 10px;
+}
+
+.price-inputs input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.apply-filters {
+    width: 100%;
+    padding: 10px;
+    background: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Catalog Content */
+.catalog-content {
+    flex: 1;
+}
+
+.catalog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.sorting select {
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+.pagination a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ddd;
+    text-decoration: none;
+    color: var(--text-dark);
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.pagination a.active, .pagination a:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+@media (max-width: 768px) {
+    .catalog-container {
+        flex-direction: column;
+    }
+    .filters-sidebar {
+        flex: none;
+        width: 100%;
+    }
+}
+/*yeni gelenler*/
+/* Yeni Badge Stili */
+.product-badge.new {
+    background-color: #2ecc71;
+    color: white;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+/* Filter Header */
+.filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.clear-filters {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.catalog-header h2 {
+    font-size: 24px;
+    color: var(--secondary-color);
+}
+
+.sorting span {
+    font-size: 13px;
+    color: #888;
+    margin-right: 15px;
+}
+/*endirimler*/
+/* Sale Banner */
+.sale-banner {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    border-radius: 15px;
+    padding: 40px;
+    margin-bottom: 30px;
+    color: white;
+    text-align: center;
+}
+
+.banner-content h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.banner-content p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* Sale Specific Badge */
+.product-badge.discount {
+    background-color: #e74c3c;
+    color: white;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Old Price styling in Catalog */
+.old-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 14px;
+    margin-right: 8px;
+}
+
+.catalog-header h2 {
+    border-left: 5px solid #e74c3c;
+    padding-left: 15px;
+}
+
+/*hediyyelik/
+/* Gift Hero */
+.gift-hero {
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    border-radius: 15px;
+    padding: 60px 20px;
+    margin-bottom: 30px;
+    text-align: center;
+    color: white;
+}
+
+.gift-big-icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+    color: #ffeaa7;
+}
+
+.gift-hero h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+/* Gift Badge */
+.product-badge.gift-badge {
+    background-color: #6c5ce7;
+    color: white;
+}
+
+/* Box Service Sidebar Info */
+.gift-box-service {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f9f9ff;
+    border: 2px dashed #6c5ce7;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.gift-box-service i {
+    font-size: 30px;
+    color: #6c5ce7;
+    margin-bottom: 10px;
+}
+
+.gift-box-service p {
+    font-size: 14px;
+    font-weight: bold;
+    color: #2d3436;
+}
+
+/* Custom Catalog Header for Gifts */
+.catalog-header h2 {
+    border-left: 5px solid #6c5ce7;
+}
+/* defterxana*/
+/* Stationery Specific Styles */
+.stationery-btn {
+    background-color: #f39c12 !important; /* Narıncı ton */
+    color: white;
+    font-weight: bold;
+}
+
+.stationery-btn:hover {
+    background-color: #e67e22 !important;
+}
+
+/* Catalog Header for Stationery */
+.catalog-header h2 {
+    border-left: 5px solid #f39c12;
+    padding-left: 15px;
+    color: #2c3e50;
+}
+
+/* Product Card adjustments for non-book items */
+.product-card .author {
+    color: #f39c12; /* Brend adları narıncı rəngdə */
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Sidebar Hover Effect */
+.filter-group ul li label:hover {
+    color: #f39c12;
+}
+
+/*oyuncaqlar*/
+/* Toys Specific Styles */
+.toys-btn {
+    background-color: #ff4757 !important; /* Canlı qırmızı/çəhrayı ton */
+    color: white;
+}
+
+.toys-btn:hover {
+    background-color: #ff6b81 !important;
+}
+
+/* Catalog Header for Toys */
+.catalog-header h2 {
+    border-left: 5px solid #ff4757;
+    padding-left: 15px;
+    color: #2f3542;
+}
+
+/* Age Filter Labels Highlight */
+.filter-group ul li label input[type="checkbox"]:checked + span {
+    color: #ff4757;
+    font-weight: bold;
+}
+
+/* Product Card Styling for Toys */
+.product-card .author {
+    color: #1e90ff; /* Brend adları mavi rəngdə */
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.product-badge.new {
+    background-color: #1e90ff; /* Yeni oyuncaqlar üçün mavi badge */
+}
+
+
+/*yeni nav*/
+/* Naviqasiya Barı */
+.nav-menu {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 10000; /* Ən üst qat */
+}
+
+.nav-content-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    height: 60px;
+}
+
+/* Kataloq Düyməsi */
+.all-categories-wrapper {
+    position: relative;
+}
+
+.cat-toggle-btn {
+    background: #ff4747;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s ease;
+}
+
+.cat-toggle-btn:hover {
+    background: #e63939;
+}
+
+/* Şaquli Menyu */
+.vertical-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    width: 240px;
+    background: #ffffff;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    padding: 10px 0;
+    z-index: 10001;
+    
+    /* İlkin olaraq gizli */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Aktiv klası (JS ilə işləməsi üçün) və ya Hover */
+.all-categories-wrapper:hover .vertical-menu,
+.vertical-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Menyu Elementləri */
+.menu-item a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.menu-item:hover > a {
+    background: #f9f9f9;
+    color: #ff4747;
+}
+
+/* Alt Menyu (Submenu) */
+.submenu {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 220px;
+    background: white;
+    box-shadow: 15px 0 30px rgba(0,0,0,0.1);
+    border-radius: 0 8px 8px 0;
+    border-left: 1px solid #f0f0f0;
+    display: none;
+    padding: 10px 0;
+}
+
+.has-submenu:hover .submenu {
+    display: block;
+}
+
+/* Sürətli Linklər */
+.quick-nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.quick-nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.sale-highlight {
+    color: #ff4747 !important;
+    font-weight: 700 !important;
+}
+/*  sevimliler */
+/* Wishlist Səhifəsi Stili */
+.wishlist-container {
+    padding: 40px 0;
+    min-height: 60vh;
+}
+
+.page-title {
+    font-size: 24px;
+    margin-bottom: 30px;
+    color: #2c3e50;
+    border-bottom: 2px solid #f1f1f1;
+    padding-bottom: 10px;
+}
+
+.page-title i {
+    color: #ff4747;
+    margin-right: 10px;
+}
+
+.wishlist-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Siyahı Elementi */
+.wishlist-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.wishlist-item:hover {
+    transform: translateY(-3px);
+}
+
+.item-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.item-info img {
+    width: 70px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.item-details h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.author {
+    font-size: 14px;
+    color: #7f8c8d;
+    margin-bottom: 8px;
+}
+
+.price {
+    font-weight: 700;
+    color: #ff4747;
+    font-size: 16px;
+}
+
+/* Aksiyalar (Düymələr) */
+.item-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.add-to-cart-btn {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.add-to-cart-btn:hover {
+    background: #219150;
+}
+
+.remove-btn {
+    border: none;          /* Kənarlıqları silir */
+    background: none;      /* Fonu şəffaf edir */
+    padding: 0;            /* Boşluqları sıfırlayır */
+    cursor: pointer;       /* Üzərinə gələndə əl işarəsi göstərir */
+    color: inherit;        /* İkonun rəngini ətrafdakı mətnlə eyni edir */
+    font-size: inherit;    /* İkonun ölçüsünü qoruyur */
+}
+
+/* İkonun üzərinə gələndə bir az rəng dəyişməsi effektini də əlavə edə bilərsən */
+.remove-btn:hover {
+    color: red;            /* İkonun üzərinə gəldikdə qırmızı olsun */
+}
+
+/* Boş Siyahı Stili */
+.empty-wishlist {
+    text-align: center;
+    padding: 50px;
+}
+
+.empty-wishlist i {
+    font-size: 60px;
+    color: #bdc3c7;
+    margin-bottom: 20px;
+}
+
+.go-shop-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: #ff4747;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+/* KATEQORIYALAR */
+/* Grid sistemi - 5-li düzülüşü saxlayırıq */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px; /* Boşluğu bir az artırdıq */
+}
+
+.cat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    padding: 25px 15px; /* Üst/alt boşluğu artırdıq ki, kart daha dolğun görsənsin */
+    background: #fff;
+    border-radius: 20px; /* Daha yumşaq kənarlar */
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* İkon konteynerini böyüdürük */
+.cat-icon {
+    width: 90px;  /* 70px-dən 90px-ə qaldırdıq */
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 18px; /* Mətnlə şəkil arasındakı məsafə */
+    background: #fdfdfd;
+    border-radius: 50%; /* Dairəvi fon (isteğe bağlı, daha estetikdir) */
+}
+
+/* Şəklin ölçüsünü ikon qutusu ilə uyğunlaşdırırıq */
+.cat-icon img {
+    max-width: 65%; /* İkonun qutu içində nə qədər yer tutacağı */
+    height: auto;
+    object-fit: contain;
+}
+
+.cat-card span {
+    font-size: 14px; /* Şrifti bir az böyütdük */
+    color: #2c3e50;
+    font-weight: 600;
+    line-height: 1.4;
+    word-break: break-word; /* Uzun sözlər üçün */
+}
+
+/* Hover zamanı daha aydın effekt */
+.cat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+    border-color: #ff4747;
+}
+/* BESTSELLER SECTION */
+.bestseller-section {
+    padding: 60px 0;
+    background: #fff;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+/* PRODUCT CARD */
+.product-card {
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 14px;
+    padding: 15px;
+    position: relative;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* BADGE (1-10) */
+.product-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 36px;
+    height: 36px;
+    background: #ff4747;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 50%;
+    z-index: 5;
+    box-shadow: 0 4px 10px rgba(255, 71, 71, 0.3);
+    border: 2px solid #fff;
+}
+
+/* PRODUCT IMAGE */
+.product-image {
+    width: 100%;
+    height: 240px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.product-image img {
+    height: 90%;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+/* ACTION BUTTONS */
+.product-actions {
+    position: absolute;
+    bottom: -60px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover .product-actions {
+    bottom: 0;
+}
+
+.product-actions button {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.product-actions button:hover {
+    background: #ff4747;
+    color: #fff;
+}
+
+/* PRODUCT INFO */
+.product-info {
+    padding-top: 5px;
+    flex-grow: 1;
+}
+
+.product-category {
+    font-size: 12px;
+    color: #95a5a6;
+    margin-bottom: 5px;
+}
+
+.product-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.product-author {
+    font-size: 13px;
+    color: #7f8c8d;
+    margin-bottom: 15px;
+}
+
+/* PRODUCT FOOTER (PRICE & CART) */
+.product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #f1f1f1;
+    padding-top: 14px;
+}
+
+.price-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.current-price {
+    color: #ff4747;
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.old-price {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.add-to-cart-icon {
+    width: 40px;
+    height: 40px;
+    background: #ff4747;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.add-to-cart-icon:hover {
+    background: #e03636;
+}
+/* Blog hissesi */
+.book-club-section {
+    padding: 80px 0;
+    background-color: #fff9f9; /* Saytı canlandırmaq üçün çox açıq çəhrayı/qırmızı fon */
+}
+
+.header-text .subtitle {
+    color: #ff4747;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.blog-card {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-10px);
+}
+
+.blog-image {
+    position: relative;
+    height: 220px;
+}
+
+.blog-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.blog-date {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: #ff4747;
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.blog-content {
+    padding: 25px;
+}
+
+.blog-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    background: #fff1f1;
+    color: #ff4747;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.blog-content h3 {
+    font-size: 20px;
+    color: #2c3e50;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.blog-content p {
+    color: #7f8c8d;
+    font-size: 14px;
+    line-height: 1.6em; /* Sətir hündürlüyü */
+    height: 4.8em;      /* 3 sətir üçün: 1.6 * 3 = 4.8 */
+    margin-bottom: 20px;
+    overflow: hidden;   /* Artıq qalan mətni gizlədir */
+    display: block;     /* Standart blok elementi */
+}
+
+.read-more {
+    text-decoration: none;
+    color: #2c3e50;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.3s;
+}
+
+.read-more:hover {
+    color: #ff4747;
+    gap: 10px;
+}
+
+/* Mobil üçün uyğunluq */
+@media (max-width: 992px) {
+    .blog-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .blog-grid { grid-template-columns: 1fr; }
+}
+/*endirimli ciziq*/
+.price-container {
+    display: flex;
+    flex-direction: column; /* Qiymətləri alt-alta qoyur */
+    align-items: center;    /* Mərkəzləşdirir */
+    gap: 2px;
+}
+
+.product-old-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 14px;
+}
+
+.product-price {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ff4747; /* Yeni rəngli stilin əsas rəngi */
+}
+/* hediyelikdeki nisanlrin rengi deyismesin */
+/* Set nişanı - Mavi tonlarda */
+.gift-set-badge {
+    background-color: #3498db !important;
+    color: white;
+}
+
+/* Premium nişanı - Qızılı/Bürünc tonlarda */
+.gift-premium-badge {
+    background-color: #f1c40f !important;
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+/* Ümumi badge stili (əgər yoxdursa) */
+.product-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    z-index: 2;
+}.new-badge {
+    background-color: #2ecc71 !important;
+    color: white;
+    font-weight: 500;
+}
+/* CATDIRLMA HISSESI */
+.delivery-preview {
+    background: #fff;
+    padding: 50px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    margin: 40px 0;
+}
+
+.delivery-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.delivery-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fdfdfd;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+}
+
+.delivery-text h2 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+.delivery-text p {
+    color: #666;
+    max-width: 500px;
+    line-height: 1.6;
+}
+
+.mini-features {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    display: flex;
+    gap: 20px;
+}
+
+.mini-features li {
+    font-size: 14px;
+    font-weight: 500;
+    color: #e74c3c; /* HAMNET-in əsas rəngi */
+}
+
+.details-link {
+    display: inline-block;
+    background: #e74c3c;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.details-link:hover {
+    background: #c0392b;
+    transform: translateX(5px);
+}
+
+.delivery-image img {
+    max-width: 250px;
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .delivery-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .mini-features {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .delivery-image {
+        margin-top: 30px;
+    }
+}
+/* --- PRODUCT DETAIL PAGE STYLES --- */
+:root { --red: #e31e24; --teal: #00838f; --border: #e0e0e0; }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+
+/* Header */
+.main-header { padding: 15px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+.logo a { font-size: 24px; font-weight: bold; text-decoration: none; color: #333; }
+.logo span { color: var(--teal); }
+
+/* Layout */
+.product-view { display: flex; gap: 40px; margin-bottom: 40px; flex-wrap: wrap; }
+.product-left, .product-right { flex: 1; min-width: 300px; }
+.main-img-container { border: 1px solid var(--border); padding: 20px; text-align: center; border-radius: 8px; }
+.main-img-container img { max-width: 100%; height: auto; }
+
+.item-title { font-size: 28px; margin: 10px 0; }
+.item-author { color: var(--teal); text-decoration: none; margin-bottom: 20px; display: block; }
+
+/* Qiymət mərkəzdə */
+.price-container { margin: 20px 0; padding: 20px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+.current-price { font-size: 32px; font-weight: bold; }
+.old-price { font-size: 18px; color: #999; text-decoration: line-through; margin-left: 10px; }
+
+.promo-banner { background: #fff5f5; padding: 15px; border-radius: 8px; display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.promo-banner i { color: var(--red); }
+
+.add-to-cart-btn { background: var(--red); color: white; border: none; padding: 15px 40px; border-radius: 30px; font-weight: bold; cursor: pointer; width: 100%; max-width: 300px; }
+.fav-btn { background: none; border: none; color: #666; margin-top: 15px; display: block; cursor: pointer; }
+
+/* Tabların stili */
+.tabs-nav { display: flex; gap: 30px; border-bottom: 1px solid var(--border); margin-top: 40px; }
+.tab-link { background: none; border: none; padding: 15px 0; font-size: 16px; cursor: pointer; color: #888; position: relative; }
+.tab-link.active { color: #000; font-weight: bold; }
+.tab-link.active::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 3px; background: var(--red); }
+
+.tab-content { display: none; padding: 25px 0; line-height: 1.6; }
+.tab-content.active { display: block !important; }
+
+/* ABOUT HISSESI */
+
+:root {
+    --primary-teal: #00838f; /* Axtarış düyməsi və ikon rəngi */
+    --accent-red: #ff4d4d;   /* Kataloq və Endirim rəngi */
+    --dark-bg: #232f3e;     /* Top bar fonu */
+    --text-black: #1a1a1a;
+    --border-light: #e0e0e0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+
+/* Top Bar */
+.top-bar { background: var(--dark-bg); color: white; padding: 10px 0; font-size: 13px; }
+.top-bar .container { display: flex; justify-content: space-between; }
+.top-bar a { color: white; text-decoration: none; margin-left: 15px; opacity: 0.8; }
+.top-bar a.active { opacity: 1; font-weight: bold; }
+
+/* Main Header */
+.main-header { padding: 20px 0; background: white; }
+.main-header .container { display: flex; align-items: center; justify-content: space-between; }
+
+.logo a { font-size: 32px; font-weight: 800; color: #333; text-decoration: none; }
+.logo span { color: var(--primary-teal); }
+
+.search-box { flex: 0 1 500px; display: flex; position: relative; }
+.search-box input {
+    width: 100%; padding: 12px 20px; border: 1px solid var(--border-light);
+    border-radius: 30px; outline: none; background: #f8f9fa;
+}
+.search-box button {
+    position: absolute; right: 5px; top: 5px; bottom: 5px; width: 45px;
+    background: var(--primary-teal); border: none; border-radius: 50%; color: white; cursor: pointer;
+}
+
+.user-actions { display: flex; gap: 20px; }
+.user-actions a { text-decoration: none; color: #555; text-align: center; font-size: 11px; }
+.user-actions i { display: block; font-size: 20px; margin-bottom: 3px; color: var(--primary-teal); }
+
+/* Navigation Bar */
+.nav-bar { border-bottom: 1px solid var(--border-light); padding: 10px 0; }
+.nav-bar .container { display: flex; align-items: center; gap: 30px; }
+
+.catalog-btn {
+    background: var(--accent-red); color: white; border: none;
+    padding: 10px 25px; border-radius: 5px; font-weight: bold; cursor: pointer;
+}
+
+.nav-links { list-style: none; display: flex; gap: 20px; }
+.nav-links a { text-decoration: none; color: #444; font-size: 14px; font-weight: 500; }
+.nav-links .sale-link { color: var(--accent-red); font-weight: bold; }
+
+/* About Content */
+.about-section { padding: 60px 0; }
+.about-hero { text-align: center; margin-bottom: 50px; }
+.about-hero h1 { font-size: 36px; color: var(--dark-bg); margin-bottom: 15px; }
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+.about-text p { color: #666; line-height: 1.8; margin-bottom: 20px; }
+
+.stats-row { display: flex; gap: 40px; margin-top: 30px; }
+.stat-item h3 { font-size: 32px; color: var(--primary-teal); }
+
+.about-img img { width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+/* Footer */
+.main-footer { background: #f8f9fa; padding: 40px 0; border-top: 1px solid var(--border-light); text-align: center; }
+/* ABOUT HISSESI  SON */
+
+ /*Author*/
+ .authors-container {
+     display: grid;
+     grid-template-columns: repeat(4, 1fr); /* 4 sütunlu görünüş */
+     gap: 30px;
+     margin-top: 40px;
+ }
+
+ .author-group h2 {
+     color: #007986; /* Məşhur kitab saytlarına uyğun tünd qırmızı */
+     border-bottom: 2px solid #eee;
+     margin-bottom: 15px;
+ }
+
+ .author-list {
+     list-style: none;
+ }
+
+ .author-list li a {
+     color: #333;
+     transition: 0.3s;
+ }
+
+ .author-list li a:hover {
+     color: #007986;}
+
+     .author-avatar {
+         width: 200px;         /* Şəklin eni */
+         height: 200px;        /* Şəklin hündürlüyü (kvadrat etmək üçün) */
+         object-fit: cover;    /* Şəkli kəsmədən 200x200 ölçüsünə sığdırır */
+         border-radius: 50%;   /* Şəkli dairəvi edir */
+         border: 4px solid #f4f4f4; /* Ətrafına incə çərçivə */
+         box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Kölgə effekti */
+         margin-bottom: 20px;
+     }
+
+     .author-profile {
+         text-align: center;   /* Hər şeyi mərkəzə yığır */
+         padding: 30px;
+     }
+     /* Sifariş tarixçəsi üçün əlavə stillər */
+     .cart-item {
+         padding: 1.5rem;
+         border: 1px solid var(--border-color);
+         border-radius: 8px;
+         background: #fff;
+         transition: transform 0.2s;
+     }
+
+     .cart-item:hover {
+         border-color: var(--accent-green);
+     }
+
+     .flex-between {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+     }
+
+     .badge-success {
+         background-color: #e6f7f7;
+         color: #008080;
+         padding: 0.4rem 0.8rem;
+         border-radius: 4px;
+         font-size: 0.85rem;
+         font-weight: 600;
+     }
+
+     .product-price {
+         font-size: 1.1rem;
+         color: #333;
+     }
+     /* Müəllif profilinin dizaynı */
+     .author-profile {
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         text-align: center;
+         margin: 3rem 0;
+     }
+
+     .author-profile img {
+         width: 200px;        /* İstədiyiniz sabit en */
+         height: 200px;       /* İstədiyiniz sabit hündürlük */
+         object-fit: cover;   /* Şəkli kəsib çərçivəyə tam oturdur */
+         border-radius: 50%;  /* Tam dairəvi edir (oval istəsəniz, dəyəri 20% edə bilərsiniz) */
+         border: 3px solid #f8f9fa; /* Yüngül haşiyə */
+         box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+         margin-bottom: 1.5rem;
+     }
+
+     .author-profile h1 {
+         font-size: 2rem;
+         margin-bottom: 0.5rem;
+     }
+
+     .author-profile p {
+         max-width: 600px;    /* Mətnin çox uzanmaması üçün */
+         color: #666;
+         line-height: 1.6;
+     }
+
+     //DETAILDEKI ANA SEHIFEYE KECID LINKI
+     .breadcrumb {
+         padding: 20px 0;
+         font-size: 14px;
+         font-family: 'Arial', sans-serif;
+         display: flex;
+         align-items: center;
+         color: var(--text-dark);
+     }
+
+     .breadcrumb a {
+         text-decoration: none;
+         color: var(--primary-color);
+         font-weight: 600;
+     }
+
+     /* Ayırıcı üçün dizayn */
+     .breadcrumb .separator {
+         margin: 0 10px; /* Sağdan və soldan boşluq verir */
+         color: #bdc3c7; /* Açıq boz rəng */
+         font-weight: bold;
+     }
+
+   /* ==================== Sifariş izləmə (Order Tracking) ==================== */
+
+   .order-card {
+       margin-bottom: 1.5rem;
+       border: 1px solid #e6e6e6;
+       border-radius: 12px;
+       overflow: hidden;
+       background: #fff;
+       transition: box-shadow 0.25s ease, border-color 0.25s ease;
+   }
+
+   .order-card:hover {
+       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+       border-color: #d5d5d5;
+   }
+
+   .order-card__summary {
+       display: flex;
+       gap: 1.5rem;
+       align-items: center;
+       padding: 1.5rem;
+       cursor: pointer;
+   }
+
+   .order-card__cover {
+       width: 120px;
+       height: 80px;
+       flex-shrink: 0;
+       background: #eee;
+       border-radius: 8px;
+       overflow: hidden;
+   }
+
+   .order-card__cover img {
+       width: 100%;
+       height: 100%;
+       object-fit: cover;
+   }
+
+   .order-card__info {
+       flex: 1;
+       min-width: 0;
+   }
+
+   .order-card__title {
+       margin: 0 0 0.3rem;
+       font-size: 1.15rem;
+       color: #232f3e;
+   }
+
+   .order-card__date,
+   .order-card__meta {
+       margin: 0 0 0.3rem;
+       font-size: 0.88rem;
+       color: #888;
+   }
+
+   .order-card__meta .dot {
+       margin: 0 6px;
+       opacity: 0.5;
+   }
+
+   .order-card__bottom {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       margin-top: 0.5rem;
+   }
+
+   .order-card__price {
+       font-weight: 700;
+       color: #008080;
+       font-size: 1.1rem;
+   }
+
+   .status-badge {
+       padding: 0.3rem 0.75rem;
+       border-radius: 20px;
+       font-size: 0.78rem;
+       font-weight: 700;
+       letter-spacing: 0.2px;
+   }
+
+   .status-badge--preparing { background: #fff3cd; color: #8a6d00; }
+   .status-badge--shipping  { background: #d1ecf1; color: #0c5460; }
+   .status-badge--delivered { background: #d4edda; color: #14532d; }
+   .status-badge--canceled  { background: #f8d7da; color: #842029; }
+
+   .order-card__delivery {
+       margin: 0.4rem 0 0;
+       font-size: 0.8rem;
+       color: #999;
+   }
+
+   .order-card__hint {
+       margin: 0.6rem 0 0;
+       font-size: 0.8rem;
+       color: #008080;
+       display: flex;
+       align-items: center;
+       gap: 6px;
+   }
+
+   .order-card__chevron {
+       transition: transform 0.25s ease;
+       font-size: 0.7rem;
+   }
+
+   .order-card.is-open .order-card__chevron {
+       transform: rotate(180deg);
+   }
+
+   .order-tracking {
+       max-height: 0;
+       overflow: hidden;
+       transition: max-height 0.35s ease;
+       background: #fafbfb;
+       border-top: 1px dashed #e1e1e1;
+   }
+
+   .order-tracking.is-open {
+       max-height: 260px;
+   }
+
+   .order-tracking__inner {
+       padding: 2rem 1.5rem;
+   }
+
+   .tracking-steps {
+       position: relative;
+       display: flex;
+       justify-content: space-between;
+       max-width: 480px;
+       margin: 0 auto;
+   }
+
+   .tracking-steps__line {
+       position: absolute;
+       top: 20px;
+       left: 40px;
+       right: 40px;
+       height: 3px;
+       background: #e0e0e0;
+       z-index: 0;
+       border-radius: 3px;
+   }
+
+   .tracking-steps__line-fill {
+       height: 100%;
+       width: 0%;
+       background: #008080;
+       border-radius: 3px;
+       transition: width 0.6s ease;
+   }
+
+   .tracking-step {
+       position: relative;
+       z-index: 1;
+       text-align: center;
+       flex: 1;
+   }
+
+   .tracking-step__icon {
+       width: 40px;
+       height: 40px;
+       border-radius: 50%;
+       margin: 0 auto 8px;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       color: #fff;
+       background: #ccc;
+       font-size: 0.95rem;
+       transition: background 0.4s ease, transform 0.3s ease;
+   }
+
+   .tracking-step.is-active .tracking-step__icon {
+       background: #008080;
+       transform: scale(1.08);
+   }
+
+   .tracking-step__label {
+       font-size: 0.8rem;
+       font-weight: 600;
+       color: #999;
+   }
+
+   .tracking-step.is-active .tracking-step__label {
+       color: #232f3e;
+   }
+
+   .tracking-steps--canceled .tracking-step__icon {
+       background: #ccc !important;
+   }
+
+   .tracking-canceled-msg {
+       text-align: center;
+       margin-top: 1.2rem;
+       color: #c0392b;
+       font-weight: 600;
+       font-size: 0.9rem;
+   }
+
+   @media (max-width: 576px) {
+       .order-card__summary { flex-direction: column; align-items: flex-start; }
+       .order-card__cover { width: 100%; height: 140px; }
+       .tracking-steps { max-width: 100%; }
+   }
+
+   @media (prefers-reduced-motion: reduce) {
+       .order-tracking, .tracking-steps__line-fill, .tracking-step__icon, .order-card__chevron {
+           transition: none;
+       }
+   }

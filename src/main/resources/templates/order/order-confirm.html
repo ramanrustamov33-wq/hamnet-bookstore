@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Sifarişi Təsdiqlə</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <section class="section" style="padding: 2rem 0;">
+        <div class="container" style="max-width: 800px;">
+            <h1 style="margin-bottom: 1.5rem;">Sifarişi Təsdiqlə</h1>
+
+            <div th:each="basket : ${baskets}" class="cart-item"
+                 style="display:flex; justify-content:space-between; padding:0.8rem 0; border-bottom:1px solid #eee;">
+                <span th:text="${basket.product.name} + ' x ' + ${basket.quantity}">Kitab</span>
+                <span th:text="${#numbers.formatDecimal(basket.price * basket.quantity, 1, 2)} + ' ₼'">0.00 ₼</span>
+            </div>
+
+            <div class="summary-box" style="margin-top:1.5rem;">
+                <div class="summary-line">
+                    <span>Məhsullar:</span>
+                    <span th:text="${#numbers.formatDecimal(totalPrice, 1, 2)} + ' ₼'">0.00 ₼</span>
+                </div>
+                <div class="summary-line">
+                    <span>Çatdırılma:</span>
+                    <span th:text="${deliveryPrice == 0 ? 'Pulsuz' : #numbers.formatDecimal(deliveryPrice,1,2) + ' ₼'}">Pulsuz</span>
+                </div>
+                <hr>
+                <div class="summary-line total">
+                    <strong>Cəmi:</strong>
+                    <strong th:text="${#numbers.formatDecimal(finalTotal, 1, 2)} + ' ₼'">0.00 ₼</strong>
+                </div>
+            </div>
+
+            <form th:action="@{/order}" method="post" style="margin-top:1.5rem;">
+                <div style="margin-bottom:1rem;">
+                    <label for="cardNumber" style="display:block; margin-bottom:0.5rem; font-weight:600;">
+                        Kart nömrəsi
+                    </label>
+                    <input
+                            type="text"
+                            id="cardNumber"
+                            name="cardNumber"
+                            inputmode="numeric"
+                            pattern="\d{16}"
+                            maxlength="16"
+                            minlength="16"
+                            required
+                            placeholder="1234567812345678"
+                            style="width:100%; padding:0.7rem; border:1px solid #ccc; border-radius:6px; font-size:1rem;"
+                    >
+                    <small style="color:#888;">16 rəqəmdən ibarət olmalıdır</small>
+                </div>
+                <!-- Bitmə tarixi sahəsi -->
+                <div style="flex: 1; margin-bottom: 1rem;">
+                    <label for="expiryDate" style="display:block; margin-bottom:0.5rem; font-weight:600; font-size: 0.9rem;">
+                        Bitmə tarixi
+                    </label>
+                    <input
+                            type="text"
+                            id="expiryDate"
+                            name="expiryDate"
+                            placeholder="MM/YY"
+                            maxlength="5"
+                            required
+                            oninput="formatExpiryDate(this)"
+                            style="width:100%; padding:0.7rem; border:1px solid #ccc; border-radius:6px; font-size:1rem; box-sizing: border-box;"
+                    >
+                </div>
+
+                <!-- CVC/CVV sahəsi -->
+                <div style="flex: 1; margin-bottom: 1rem;">
+                    <label for="cvc" style="display:block; margin-bottom:0.5rem; font-weight:600; font-size: 0.9rem;">
+                        CVC/CVV
+                    </label>
+                    <input
+                            type="password"
+                            id="cvc"
+                            name="cvc"
+                            placeholder="123"
+                            maxlength="3"
+                            required
+                            inputmode="numeric"
+                            pattern="\d{3}"
+                            style="width:100%; padding:0.7rem; border:1px solid #ccc; border-radius:6px; font-size:1rem; box-sizing: border-box;"
+                    >
+                </div>
+                <button type="submit" class="checkout-btn">Ödə və Sifarişi Təsdiqlə</button>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>

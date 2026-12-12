@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${categoryName}">Kateqoriya</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+
+    <section class="bestseller-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 th:text="${categoryName}">Kateqoriya Adı</h2>
+            </div>
+            <br>
+
+            <div style="display: flex; gap: 2rem; align-items: flex-start;">
+
+                <!-- FİLTR SIDEBAR -->
+                <aside style="width: 250px; flex-shrink: 0;">
+                    <form th:action="@{'/category/' + ${categorySlug}}" method="get">
+
+                        <div style="margin-bottom: 1.5rem;">
+                            <h4 style="margin-bottom: 0.8rem;">Dil</h4>
+                            <div th:each="lang : ${languages}" style="margin-bottom: 0.4rem;">
+                                <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                                    <input type="checkbox" name="languageIds" th:value="${lang.id}"
+                                           th:checked="${selectedLanguageIds.contains(lang.id)}">
+                                    <span th:text="${lang.name}"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 1.5rem;">
+                            <h4 style="margin-bottom: 0.8rem;">Stok</h4>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                                <input type="checkbox" name="available" value="true" th:checked="${selectedAvailable}">
+                                <span>Mövcuddur</span>
+                            </label>
+                        </div>
+
+                        <div style="margin-bottom: 1.5rem;">
+                            <h4 style="margin-bottom: 0.8rem;">Qiymət (₼)</h4>
+                            <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                <input type="number" name="minPrice" th:value="${minPrice}" placeholder="1"
+                                       style="width: 70px; padding: 0.4rem; border: 1px solid #ccc; border-radius: 4px;">
+                                <span>-</span>
+                                <input type="number" name="maxPrice" th:value="${maxPrice}" placeholder="130"
+                                       style="width: 70px; padding: 0.4rem; border: 1px solid #ccc; border-radius: 4px;">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn"
+                                style="background-color: #008080; color: white; padding: 0.6rem 1.2rem; border: none; border-radius: 6px; width: 100%; cursor: pointer;">
+                            Filterlə
+                        </button>
+
+                        <a th:href="@{'/category/' + ${categorySlug}}"
+                           style="display: block; text-align: center; margin-top: 0.8rem; color: #999; font-size: 0.9rem;">
+                            Filtri sıfırla
+                        </a>
+                    </form>
+                </aside>
+
+                <!-- MƏHSUL SİYAHISI -->
+                <div class="product-grid" style="flex: 1;">
+                    <div th:each="product : ${products}" class="product-card">
+
+                        <div class="product-image">
+            <span th:if="${product.discount != null && product.discount > 0 && product.price != null && product.price > 0}"
+                  th:text="'-' + ${#numbers.formatInteger(((product.price - product.discount) / product.price) * 100, 1)} + '%'"
+                  style="position: absolute; top: 10px; left: 10px; background-color: #e74c3c; color: white; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; z-index: 2;">
+            </span>
+
+                            <img th:src="${product.photoUrl}" th:alt="${product.name}">
+                            <div class="product-actions">
+                                <button class="wishlist-btn" th:data-id="${product.id}" title="Sevimlilərə əlavə et">
+                                    <i class="fa-regular fa-heart"></i>
+                                </button>
+                                <a th:href="@{'/product/' + ${product.slug}}">
+                                    <button title="Sürətli baxış">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </button>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="product-info">
+                            <p th:text="${product.categoryName}" class="product-category"></p>
+                            <h3 th:text="${product.name}" class="product-title"></h3>
+                            <p th:text="${product.authorName}" class="product-author"></p>
+
+                            <div class="product-footer">
+                                <div class="price-box">
+                    <span th:if="${product.discount != null && product.discount > 0}"
+                          th:text="${product.discount + ' ₼'}"
+                          class="current-price"></span>
+
+                                    <span th:unless="${product.discount != null && product.discount > 0}"
+                                          th:text="${product.price + ' ₼'}"
+                                          class="current-price"></span>
+
+                                    <span th:if="${product.discount != null && product.discount > 0}"
+                                          th:text="${product.price + ' ₼'}"
+                                          class="old-price"></span>
+                                </div>
+                                <form method="post" th:action="@{/addToCart}">
+                                    <input name="productId" type="hidden" th:value="${product.id}">
+                                    <input name="quantity" type="hidden" value="1">
+
+                                    <button class="add-to-cart-icon" title="Səbətə at" type="submit">
+                                        <i class="fa-solid fa-cart-plus"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p th:if="${products == null or products.isEmpty()}">Bu filtrə uyğun məhsul tapılmadı.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>

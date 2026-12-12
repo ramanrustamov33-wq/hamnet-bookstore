@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{admin/layout}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Müəllifi Yenilə</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3" style="background-color: #232f3e;">
+                    <h6 class="m-0 font-weight-bold" style="color: white;">Müəllifi Yenilə</h6>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div class="form-group">
+                            <label class="font-weight-bold" style="color: #232f3e;">Müəllif Adı</label>
+                            <input type="text" class="form-control" name="authorName" th:value="${author.authorName}">
+                        </div>
+                        <div class="form-group">
+                            <label class="font-weight-bold" style="color: #232f3e;">Bioqrafiya</label>
+                            <textarea class="form-control" name="biography" rows="4" th:text="${author.biography}"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="font-weight-bold" style="color: #232f3e;">Şəkil Linki</label>
+                            <input type="text" class="form-control" name="imageUrl" th:value="${author.imageUrl}">
+                        </div>
+                        <div class="form-actions mt-4">
+                            <button type="submit" class="btn shadow-sm"
+                                    style="background-color: #00838f; color: white; padding: 10px 40px; font-weight: bold; border: none; border-radius: 5px;">
+                                <i class="fas fa-save mr-2"></i> Yadda saxla
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

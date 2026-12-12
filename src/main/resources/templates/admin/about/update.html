@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{admin/layout}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Məlumatı Yenilə</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3" style="background-color: #232f3e;">
+                    <h6 class="m-0 font-weight-bold" style="color: white;">Məlumatı Yenilə</h6>
+                </div>
+
+                <div class="card-body">
+                    <form th:action="'/dashboard/about/update/' + ${about.id}" method="post">
+
+                        <input type="hidden" name="id" th:value="${about.id}">
+
+                        <div class="form-group">
+                            <label class="font-weight-bold" style="color: #232f3e;">Şəkil Linki</label>
+                            <input th:value="${about.photoUrl}"
+                                   type="text"
+                                   class="form-control"
+                                   placeholder="Şəkil linkini daxil edin"
+                                   name="photoUrl">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="font-weight-bold" style="color: #232f3e;">Başlıq</label>
+                            <input th:value="${about.title}"
+                                   type="text"
+                                   class="form-control"
+                                   placeholder="Başlığı daxil edin"
+                                   name="title">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="font-weight-bold" style="color: #232f3e;">Qısa təsvir</label>
+                            <textarea class="form-control"
+                                      name="shortDescription"
+                                      th:text="${about.shortDescription}"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="font-weight-bold" style="color: #232f3e;">Ətraflı təsvir</label>
+                            <textarea class="form-control"
+                                      name="description"
+                                      th:text="${about.description}"></textarea>
+                        </div>
+
+                        <div class="form-actions mt-4">
+                            <button type="submit"
+                                    class="btn shadow-sm"
+                                    style="background-color: #00838f; color: white; padding: 10px 40px; font-weight: bold; border: none; border-radius: 5px;">
+                                <i class="fas fa-save mr-2"></i> Yadda saxla
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

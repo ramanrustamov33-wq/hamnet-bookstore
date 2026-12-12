@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title  layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Title</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+    <main class="author-details-page">
+        <div class="container">
+            <div class="author-profile">
+                <img th:src="${author.imageUrl}" th:alt="${author.authorName}">
+                <h1 th:text="${author.authorName}"></h1>
+                <p th:text="${author.biography}"></p>
+            </div>
+
+            <div class="product-grid" th:if="${products != null and !products.isEmpty()}">
+                <div th:each="product : ${products}" class="product-card">
+
+                    <div class="product-image">
+                        <img th:src="${!product.photos.isEmpty() ? product.photos[0].url : '/images/default-book.png'}"
+                             th:alt="${product.name}">
+                        <div class="product-actions">
+                            <button class="wishlist-btn" th:data-id="${product.id}" title="Sevimlilərə əlavə et">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                            <a th:href="@{'/product/' + ${product.slug}}">
+                                <button title="Sürətli baxış">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="product-info">
+                        <p th:text="${product.category != null ? product.category.name : ''}" class="product-category"></p>
+                        <h3 th:text="${product.name}" class="product-title"></h3>
+                        <p th:text="${product.authorName}" class="product-author"></p>
+
+                        <div class="product-footer">
+                            <div class="price-box">
+                                <span th:if="${product.discount != null && product.discount > 0}"
+                                      th:text="${product.discount + ' ₼'}"
+                                      class="current-price"></span>
+
+                                <span th:unless="${product.discount != null && product.discount > 0}"
+                                      th:text="${product.price + ' ₼'}"
+                                      class="current-price"></span>
+
+                                <span th:if="${product.discount != null && product.discount > 0}"
+                                      th:text="${product.price + ' ₼'}"
+                                      class="old-price"></span>
+                            </div>
+                            <form method="post" th:action="@{/addToCart}">
+                                <input name="productId" type="hidden" th:value="${product.id}">
+                                <input name="quantity" type="hidden" value="1">
+
+                                <button class="add-to-cart-icon" title="Səbətə at" type="submit">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p th:if="${products == null or products.isEmpty()}">Bu müəllifin hələ ki kitabı yoxdur.</p>
+        </div>
+    </main>
+</main>
+</body>
+</html>

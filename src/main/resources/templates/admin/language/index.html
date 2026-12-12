@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{admin/layout}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title  layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Title</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+
+    <a href="/dashboard/language/create" style="background-color: #008080;
+          color: white;
+          padding: 8px 16px;
+          border-radius: 5px;
+          text-decoration: none;
+          display: inline-block;" >Create</a>
+    <br>
+    <br>
+    <table class="table">
+        <thead style="background-color: #232f3e; color: white;">
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="language, i: ${languages}">
+            <th th:text="${i.count}" scope="row">1</th>
+
+            <td th:text="${language.name}">Mark</td>
+
+        </tr>
+
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title  layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Title</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+    <main class="authors-page">
+        <div class="container">
+            <h1>Müəlliflər</h1>
+
+            <div class="authors-container">
+                <div class="author-group" th:each="entry : ${groupedAuthors}">
+                    <h2 th:text="${entry.key}">A</h2>
+                    <ul class="author-list">
+                        <li th:each="author : ${entry.value}">
+                            <a th:href="@{'/authors/' + ${author.id}}" th:text="${author.authorName}"></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+</main>
+</body>
+</html>

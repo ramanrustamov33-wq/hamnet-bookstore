@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Sifariş Təsdiqi</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 2rem;">
+
+<div style="max-width: 500px; margin: 0 auto; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+
+    <div style="background-color: #232f3e; padding: 1.5rem; text-align: center;">
+        <h1 style="color: white; margin: 0; font-size: 1.5rem;">HAM<span style="color: #00838f;">NET</span></h1>
+    </div>
+
+    <div style="padding: 2rem;">
+        <h2 style="color: #232f3e;">Salam, <span th:text="${name}">Ad Soyad</span>!</h2>
+
+        <p style="color: #555; line-height: 1.6;">
+            Sifarişiniz uğurla qəbul edildi və hazırlanmaq üzrədir.
+        </p>
+
+        <div style="margin: 1.5rem 0;">
+            <h3 style="color: #232f3e; font-size: 1rem; margin-bottom: 0.8rem;">Sifariş olunan kitablar:</h3>
+
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr th:each="item : ${items}" style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 0.6rem 0; width: 60px;">
+                        <img th:src="${item.photoUrl}" alt="Kitab"
+                             style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
+                    </td>
+                    <td style="padding: 0.6rem 0.8rem; color: #555;">
+                        <span th:text="${item.name}">Kitab adı</span>
+                        <span style="color: #999;"> x <span th:text="${item.quantity}">1</span></span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-top: 2px solid #eee;">
+            <strong style="color: #232f3e; font-size: 1.1rem;">Cəmi:</strong>
+            <strong style="color: #00838f; font-size: 1.3rem;" th:text="${#numbers.formatDecimal(totalAmount, 1, 2)} + ' ₼'">0.00 ₼</strong>
+        </div>
+
+        <div style="text-align: center; margin: 2rem 0;">
+            <a href="http://localhost:8080/orders"
+               style="background-color: #00838f; color: white; padding: 12px 30px; text-decoration: none; border-radius: 6px; font-weight: bold;">
+                Sifarişlərimə Bax
+            </a>
+        </div>
+
+        <p style="color: #999; font-size: 0.85rem; text-align: center; margin-top: 2rem;">
+            Təşəkkür edirik ki, HAMNET-i seçdiniz!
+        </p>
+    </div>
+
+    <div style="background-color: #f4f4f4; padding: 1rem; text-align: center; color: #999; font-size: 0.8rem;">
+        &copy; 2026 HAMNET MMC. Bütün hüquqlar qorunur.
+    </div>
+</div>
+
+</body>
+</html>

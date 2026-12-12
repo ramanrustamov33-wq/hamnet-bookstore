@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:layout="http://www.w3.org/1999/xhtml" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">HAMNET | Onlayn Kitab Mağazası</title>
+    <link rel="stylesheet" href="/front/css/style.css">
+    <!-- Font Awesome üçün link (ikonlar üçün) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Üst Bar -->
+<div class="top-bar">
+    <div class="container">
+        <div class="contact-info">
+            <span><i class="fa-solid fa-phone"></i> *0101</span>
+            <span><i class="fa-solid fa-envelope"></i> destek@hamnet.az</span>
+        </div>
+
+    </div>
+</div>
+
+<!-- Əsas Header -->
+<header class="main-header">
+    <div class="container">
+        <div class="logo">
+            <a href="/">HAM<span>NET</span></a>
+        </div>
+
+        <form class="search-box" th:action="@{/search}" method="get">
+            <input type="text" name="q" placeholder="Kitab, müəllif və ya kateqoriya axtar...">
+            <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+
+        <div class="user-actions">
+            <a href="/wishlist"><i class="fa-regular fa-heart"></i><span>Sevimlilər</span></a>
+            <a href="/login"><i class="fa-regular fa-user"></i><span>Giriş</span></a>
+            <a href="/register"><i class="fa-solid fa-user-plus"></i><span>Qeydiyyat</span></a>
+            <a href="/basket" class="cart-btn">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <span class="cart-count">Səbət</span>
+            </a>
+            <a href="/orders"><i class="fa-solid fa-clipboard-list"></i><span>Sifarişlərim</span></a>
+        </div>
+    </div>
+</header>
+<!--NAVBAR-->
+<nav class="nav-menu">
+    <div class="container">
+        <div class="nav-content-center">
+
+            <!-- Kataloq Bölməsi -->
+            <div class="all-categories-wrapper" id="katalogWrapper">
+                <button class="cat-toggle-btn" id="katalogBtn">
+                    <i class="fa-solid fa-bars"></i> Kataloq
+                </button>
+
+                <div class="vertical-menu" id="katalogMenu">
+                    <div class="menu-item has-submenu">
+                        <a href="#">Kitab
+                            <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i>
+                        </a>
+                        <div class="submenu">
+                            <a href="/about">Haqqımızda</a>
+                            <a href="/top-selling">Top Satılanlar</a>
+                        </div>
+                    </div>
+                    <!-- Digər kateqoriyalar üçün bu nümunəni kopyalaya bilərsən -->
+                </div>
+            </div>
+            <!-- Sürətli Keçid Linkləri -->
+            <ul class="quick-nav-links">
+                <li><a href="/authors">Müəlliflər</a></li>
+                <li><a href="/top-selling">Bestseller</a></li>
+                <li><a href="/category/bedii-edebiyyat">BƏDİİ ƏDƏBİYYAT</a></li>
+                <li><a href="/category/komiksler-ve-qrafik-romanlar">KOMİKSLƏR</a></li>
+                <li><a href="/about">Haqqımızda</a></li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+<main layout:fragment="content">
+
+</main>
+<!--FOTTER HISSESI-->
+<footer class="main-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <!-- Brend və Sosial Media -->
+            <div class="footer-col brand-col">
+                <div class="footer-logo">
+                    <a href="/">HAM<span>NET</span></a>
+                </div>
+                <p>HAMNET — Sizin onlayn kitab dünyanız. Ən son nəşrlər, klassiklər və hədiyyəlik məhsullar bir ünvanda.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <!-- Faydalı Keçidlər -->
+            <div class="footer-col">
+                <h4>Haqqımızda</h4>
+                <ul>
+                    <li><a href="/about">Şirkət haqqında</a></li>
+                    <li><a href="/about">Mağazalarımız</a></li>
+                    <li><a href="/about">Vakansiyalar</a></li>
+                    <li><a href="#">Xəbərlər</a></li>
+                </ul>
+            </div>
+
+            <!-- Müştəri Xidməti -->
+            <div class="footer-col">
+                <h4>Müştəri Xidməti</h4>
+                <ul>
+                    <li><a href="#">Çatdırılma və Ödəniş</a></li>
+                    <li><a href="#">Geri qaytarma qaydaları</a></li>
+                    <li><a href="#">Məxfilik siyasəti</a></li>
+                    <li><a href="#">Sual-Cavab (FAQ)</a></li>
+                </ul>
+            </div>
+
+            <!-- Əlaqə -->
+            <div class="footer-col">
+                <h4>Əlaqə</h4>
+                <div class="contact-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Bakı şəhəri, Azərbaycan</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>*0101</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>info@hamnet.az</span>
+                </div>
+                <div class="payment-methods">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright Alt Hissə -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 HAMNET MMC. Bütün hüquqlar qorunur.</p>
+            <div class="dev-info">
+                <span>Hazırladı: <a href="#">Rustamov Raman</a></span>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src="/front/js/script.js"></script>
+</body>
+</html>

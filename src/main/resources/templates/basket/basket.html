@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title  layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Title</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+    <main class="cart-page container">
+        <h1 class="page-title">Səbətim</h1>
+
+        <div class="cart-wrapper">
+            <div class="cart-items">
+                <div th:each="basket: ${baskets}" class="cart-item" th:data-id="${basket.product.id}">                    <div class="item-img">
+                        <img th:src="${basket.product.photoUrl}" alt="Kitab">
+                    </div>
+                    <div class="item-details">
+                        <h3 th:text="${basket.product.name}" class="item-title">Cinayət və Cəza</h3>
+                        <p th:text="${basket.product.authorName}" class="item-author">Fyodor Dostoyevski</p>
+                        <p
+                                th:text="${basket.product.discount > 0 ? basket.product.discount : basket.product.price}"
+                                class="item-price"
+                                th:data-price="${basket.product.discount > 0 ? basket.product.discount : basket.product.price}">
+                            12.50 ₼
+                        </p>                    </div>
+                    <div class="item-quantity">
+                        <button class="qty-btn minus">-</button>
+                        <input  type="number" th:value="${basket.quantity}" min="1" readonly>
+                        <button class="qty-btn plus">+</button>
+                    </div>
+                    <div class="item-total">
+                        <span class="line-total">12.50</span> ₼
+                    </div>
+                    <form action="/basket/remove" method="post" style="display: inline;">
+                        <input type="hidden" name="basketId" th:value="${basket.id}">
+
+                        <button type="submit" class="remove-btn">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </form>
+                </div>
+
+
+
+            <!-- Hesablama Paneli -->
+                <aside class="cart-summary">
+                    <div class="summary-box">
+                        <h3>Sifarişin xülasəsi</h3>
+
+                        <div class="summary-line">
+                            <span>Məhsullar:</span>
+                            <span id="subtotal" th:text="${#numbers.formatDecimal(totalPrice, 1, 2) + ' ₼'}">0.00 ₼</span>
+                        </div>
+
+                        <div class="summary-line">
+                            <span>Çatdırılma:</span>
+                            <span id="delivery-cost" th:text="${deliveryPrice == 0 ? 'Pulsuz' : #numbers.formatDecimal(deliveryPrice, 1, 2) + ' ₼'}">Pulsuz</span>
+                        </div>
+
+                        <hr>
+
+                        <div class="summary-line total">
+                            <span>Cəmi:</span>
+                            <strong id="final-total" th:text="${#numbers.formatDecimal(finalTotal, 1, 2) + ' ₼'}">0.00 ₼</strong>
+                        </div>
+
+                        <form th:action="@{/order/confirm}" method="get">
+                            <button type="submit" class="checkout-btn">Sifarişi rəsmiləşdir</button>
+                        </form>
+
+                    </div>
+                </aside>
+        </div>
+        </div>
+    </main>
+
+</main>
+</body>
+</html>

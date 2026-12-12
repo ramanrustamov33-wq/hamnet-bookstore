@@ -1,0 +1,96 @@
+
+<div th:fragment="trackingCard(order)"
+     th:with="statusName=${order.status != null ? order.status.name() : 'PROCESSING'},
+              currentStep=${statusName == 'DELIVERED' or statusName == 'COMPLETED' ? 3 :
+                            (statusName == 'SHIPPED' or statusName == 'OUT_FOR_DELIVERY' ? 2 : 1)},
+              isCanceled=${statusName == 'CANCELED' or statusName == 'RETURNED' or statusName == 'REFUNDED'}"
+     class="order-card" th:id="'order-card-' + ${order.id}" xmlns:th="http://www.w3.org/1999/xhtml">
+
+    <!-- Üst hissə: klikləndikdə açılır -->
+    <div class="order-card__summary" th:attr="onclick=|toggleTracking(${order.id})|">
+
+        <div class="order-card__cover">
+            <img th:src="${order.product != null && order.product.photos != null && !order.product.photos.isEmpty() ? order.product.photos[0].url : '/images/default-book.png'}"
+                 alt="Kitab">
+        </div>
+
+        <div class="order-card__info">
+            <h3 class="order-card__title" th:text="${order.frozenProductName}">Kitab Adı</h3>
+
+            <p class="order-card__date" th:text="${#dates.format(order.purchaseDate, 'dd MMMM yyyy, HH:mm')}">Tarix</p>
+
+            <p class="order-card__meta">
+                Miqdar: <strong th:text="${order.quantity}">1</strong> ədəd
+                <span class="dot">•</span>
+                Vahid qiymət: <strong th:text="${#numbers.formatDecimal(order.frozenPrice, 1, 2)} + ' ₼'">0.00 ₼</strong>
+            </p>
+
+            <div class="order-card__bottom">
+                <span class="order-card__price" th:text="${#numbers.formatDecimal(order.price, 1, 2)} + ' ₼'">0.00 ₼</span>
+
+                <span th:switch="${statusName}" th:class="'status-badge status-badge--' + ${
+                        (statusName == 'PROCESSING' or statusName == 'NEW' or statusName == 'PENDING_PAYMENT' or statusName == 'PAID') ? 'preparing' :
+                        (statusName == 'SHIPPED' or statusName == 'OUT_FOR_DELIVERY') ? 'shipping' :
+                        (statusName == 'DELIVERED' or statusName == 'COMPLETED') ? 'delivered' : 'canceled'}">
+                    <span th:case="'PROCESSING'">Hazırlanır</span>
+                    <span th:case="'NEW'">Hazırlanır</span>
+                    <span th:case="'PENDING_PAYMENT'">Hazırlanır</span>
+                    <span th:case="'PAID'">Hazırlanır</span>
+                    <span th:case="'SHIPPED'">Yolda</span>
+                    <span th:case="'OUT_FOR_DELIVERY'">Yolda</span>
+                    <span th:case="'DELIVERED'">Çatdırıldı</span>
+                    <span th:case="'COMPLETED'">Tamamlanıb</span>
+                    <span th:case="'CANCELED'">Ləğv edilib</span>
+                    <span th:case="'FAILED'">Uğursuz oldu</span>
+                    <span th:case="'RETURNED'">Qaytarılıb</span>
+                    <span th:case="'REFUNDED'">Geri ödənilib</span>
+                    <span th:case="*" th:text="${statusName}"></span>
+                </span>
+            </div>
+
+            <p th:if="${order.deliveryPrice != null && order.deliveryPrice.compareTo(T(java.math.BigDecimal).ZERO) > 0}"
+               class="order-card__delivery">
+                + Çatdırılma: <span th:text="${#numbers.formatDecimal(order.deliveryPrice, 1, 2)} + ' ₼'">4.00 ₼</span>
+            </p>
+
+            <p class="order-card__hint">
+                <i class="fa-solid fa-truck-fast"></i> Sifarişi izləmək üçün klikləyin
+                <i class="fa-solid fa-chevron-down order-card__chevron"></i>
+            </p>
+        </div>
+    </div>
+
+    <!-- Alt hissə: izləmə paneli (default gizli) -->
+    <div class="order-tracking" th:id="'tracking-' + ${order.id}">
+        <div class="order-tracking__inner">
+
+            <div class="tracking-steps" th:classappend="${isCanceled} ? 'tracking-steps--canceled' : ''"
+                 th:attr="data-step=${currentStep}">
+
+                <div class="tracking-steps__line">
+                    <div class="tracking-steps__line-fill"
+                         th:style="'width:' + ${(currentStep - 1) * 50} + '%;'"></div>
+                </div>
+
+                <div class="tracking-step" th:classappend="${currentStep >= 1} ? 'is-active' : ''">
+                    <div class="tracking-step__icon"><i class="fa-solid fa-box"></i></div>
+                    <span class="tracking-step__label">Hazırlanır</span>
+                </div>
+
+                <div class="tracking-step" th:classappend="${currentStep >= 2} ? 'is-active' : ''">
+                    <div class="tracking-step__icon"><i class="fa-solid fa-truck"></i></div>
+                    <span class="tracking-step__label">Yolda</span>
+                </div>
+
+                <div class="tracking-step" th:classappend="${currentStep >= 3} ? 'is-active' : ''">
+                    <div class="tracking-step__icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <span class="tracking-step__label">Çatdırıldı</span>
+                </div>
+            </div>
+
+            <p th:if="${isCanceled}" class="tracking-canceled-msg">
+                Bu sifariş ləğv edilib / qaytarılıb.
+            </p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{admin/layout}"
+      xmlns:th="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">
+        Banner Əlavə Et
+    </title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow mb-4">
+
+                <div class="card-header py-3" style="background-color: #232f3e;">
+                    <h6 class="m-0 font-weight-bold" style="color: white;">
+                        Banner Əlavə Et
+                    </h6>
+                </div>
+
+                <div class="card-body">
+
+                    <form action="/dashboard/banner/create" method="post">
+
+                        <div class="form-group">
+                            <label>Foto</label>
+                            <input type="text"
+                                   class="form-control"
+                                   name="imgUrl">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Əlaqə</label>
+                            <input type="text"
+                                   class="form-control"
+                                   name="redirectUrl">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Alt Mətin</label>
+                            <input type="text"
+                                   class="form-control"
+                                   name="altText">
+                        </div>
+
+
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Yadda saxla
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

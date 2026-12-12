@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Ana Səhifə</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <!-- BANNER -->
+    <section class="hero-slider">
+        <div class="slider-container">
+            <a th:each="banner : ${banners}"
+               th:href="${banner.redirectUrl}"
+               class="slide">
+                <img th:src="${banner.imgUrl}" th:alt="${banner.altText}">
+            </a>
+
+            <button class="prev-btn" onclick="moveSlide(-1)">&#10094;</button>
+            <button class="next-btn" onclick="moveSlide(1)">&#10095;</button>
+        </div>
+
+        <div class="slider-dots">
+        <span th:each="banner, iter : ${banners}"
+              class="dot"
+              th:onclick="'currentSlide(' + ${iter.index} + ')'"></span>
+        </div>
+    </section>
+
+    <!-- Məhsul Bölməsi: Seçilmiş Məhsullar -->
+    <section class="products-section container">
+        <div class="section-title">
+            <h2>Seçilmiş Məhsullar</h2>
+        </div>
+
+        <div class="product-grid">
+
+            <div class="product-card" th:each="product : ${pinnedProducts}">
+
+
+                <div class="product-badge" th:if="${product.isNew}">Yeni</div>
+
+                <div class="product-image">
+                <span th:if="${product.discount != null && product.discount > 0 && product.price != null && product.price > 0}"
+                      th:text="'-' + ${#numbers.formatInteger(((product.price - product.discount) / product.price) * 100, 1)} + '%'"
+                      style="position: absolute; top: 10px; left: 10px; background-color: #e74c3c; color: white; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; z-index: 2;">
+                </span>
+
+                    <img th:src="${product.photoUrl}" th:alt="${product.name}">
+                    <div class="product-actions">
+                        <button class="wishlist-btn" th:data-id="${product.id}" title="Sevimlilərə əlavə et">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+
+                        <a th:href="'/product/' + ${product.slug}"
+
+                           title="Sürətli baxış">
+
+                            <i class="fa-regular fa-eye"></i>
+
+                        </a>
+                    </div>
+                </div>
+
+                <div class="product-info">
+                    <p class="product-category" th:text="${product.categorySlug}">Kategoriya adı</p>
+                    <h3 class="product-title" th:text="${product.name}">Məhsul Adı</h3>
+                    <p class="product-author"  th:text="${product.authorName}" >Müəllif</p>
+                    <div class="product-footer">
+<span th:if="${product.discount != null && product.discount > 0}"
+      th:text="${product.discount + ' ₼'}"
+      class="current-price"></span>
+
+                        <span th:unless="${product.discount != null && product.discount > 0}"
+                              th:text="${product.price + ' ₼'}"
+                              class="current-price"></span>
+
+                        <span th:if="${product.discount != null && product.discount > 0}"
+                              th:text="${product.price + ' ₼'}"
+                              class="old-price"></span>                        <form method="post" action="addToCart">
+                        <input name="productId" type="hidden" th:value="${product.id}">
+                        <input name="quantity" type="hidden" value="1">
+                        <button class="add-to-cart-icon" title="Səbətə at" type="submit">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+                    </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <br>
+    <br>
+    <!-- KATEGORIYALAR-->
+    <section class="categories-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Kateqoriyalar</h2>
+            </div>
+             <br>
+            <div class="category-grid">
+                <a th:each="cat : ${categories}"
+                   th:href="'/category/' + ${cat.slug}"
+                   class="cat-card">
+
+                    <div class="cat-icon">
+                        <img th:src="${cat.imageUrl}" th:alt="${cat.name}">
+                    </div>
+
+                    <span th:text="${cat.name}">Kateqoriya Adı</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+
+<!--BESTSELLER-->
+    <section class="bestseller-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Trend Kitablar</h2>
+            </div>
+             <br>
+            <div class="product-grid">
+                <div th:each="product, iterStat : ${bestsellerProducts}" class="product-card">
+
+                    <div class="product-badge" th:text="${iterStat.count}">1</div>
+
+                    <div class="product-image">
+                        <img th:src="${product.photoUrl}" alt="Kitab adı">
+                        <div class="product-actions">
+                            <button class="wishlist-btn" th:data-id="${product.id}" title="Sevimlilərə əlavə et">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                            <a th:href="'/' + ${product.categorySlug} + '/' + ${product.slug}">
+                                <button title="Sürətli baxış">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <p th:text="${product.categorySlug}" class="product-category">Bədii ədəbiyyat</p>
+                        <h3 th:text="${product.name}" class="product-title">Cinayət və Cəza</h3>
+                        <p th:text="${product.authorName}" class="product-author">Fyodor Dostoyevski</p>
+                        <div class="product-footer">
+
+                            <div class="price-box">
+    <span th:if="${product.discount != null && product.discount > 0}"
+          th:text="${product.discount + ' ₼'}"
+          class="current-price"></span>
+
+                                <span th:unless="${product.discount != null && product.discount > 0}"
+                                      th:text="${product.price + ' ₼'}"
+                                      class="current-price"></span>
+
+                                <span th:if="${product.discount != null && product.discount > 0}"
+                                      th:text="${product.price + ' ₼'}"
+                                      class="old-price"></span>
+                            </div>                            <form method="post" action="addToCart">
+                                <input name="productId" type="hidden" th:value="${product.id}">
+                                <input name="quantity" type="hidden" value="1">
+                            <button class="add-to-cart-icon" title="Səbətə at" type="submit">
+                                <i class="fa-solid fa-cart-plus"></i>
+                            </button>
+                        </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!--Blog-->
+    <section class="book-club-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="header-text">
+                    <span class="subtitle">İmza günləri və rəylər</span>
+                    <h2>HAMNET Kitab Klubu</h2>
+                </div>
+            </div>
+
+            <div class="blog-grid">
+                <article class="blog-card" th:each="blog : ${blogs}">
+                    <div class="blog-image">
+                        <img th:src="${blog.imageUrl}" th:alt="${blog.title}">
+                        <div class="blog-date" th:text="${blog.postDate}">Tarix</div>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-tag" th:text="${blog.category}">Kateqoriya</span>
+                        <h3 th:text="${blog.title}">Başlıq</h3>
+                        <p th:text="${blog.content}">Mətn...</p>
+                        <a th:href="@{'/blog/' + ${blog.slug}}" class="read-more">
+                            Davamını oxu <i class="fa-solid fa-angle-right"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+</main>
+</body>
+</html>

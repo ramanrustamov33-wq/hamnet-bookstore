@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Sifarişlərim</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+    <section class="section" style="padding: 2rem 0;">
+        <div class="container" style="max-width: 1000px;">
+            <h1 style="margin-bottom: 2rem;">Sifarişlərim</h1>
+
+            <div th:if="${orders == null || orders.isEmpty()}" class="card" style="padding: 2rem; text-align: center;">
+                <p>Hələ ki, heç bir sifarişiniz yoxdur.</p>
+                <a href="/" class="btn btn-primary">Alış-verişə davam et</a>
+            </div>
+
+            <th:block th:each="order : ${orders}">
+                <div th:replace="~{order/order-tracking :: trackingCard(${order})}"></div>
+            </th:block>
+
+        </div>
+    </section>
+</main>
+</body>
+</html>

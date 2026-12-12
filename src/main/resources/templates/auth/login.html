@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title  layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Title</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+
+    <!-- Login Form -->
+    <section class="section">
+        <div class="container" style="max-width: 500px;">
+            <div class="card">
+                <h2 style="text-align: center; margin-bottom: 2rem;">
+                    HAM<span style="color: #00838f; font-weight: bold;">NET</span>-ə daxil olun
+                </h2>
+                <form method="post" action="/login">
+                    <div class="form-group">
+                        <label class="form-label" for="email">E-poçt və ya istifadəçi adı</label>
+                        <input type="text" id="email" name="username" class="form-input" placeholder="E-poçtunuzu və ya istifadəçi adınızı daxil edin" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">Şifrə</label>
+                        <input type="password" name="password" id="password"  class="form-input" placeholder="Şifrənizi daxil edin" required>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="flex-between">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="remember" class="checkbox-input">
+                                <label for="remember" class="form-label" style="margin: 0;">Məni xatırla</label>
+                            </div>
+                            <a href="#" style="font-size: 0.9rem;">Şifrəni unutmusunuz?</a>
+                        </div>
+                    </div>
+
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                        Daxil ol
+                    </button>
+                </form>
+
+                <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                    <p class="text-muted">Hesabınız yoxdur?</p>
+                    <a href="/register" class="btn btn-outline" style="width: 100%; margin-top: 1rem;">
+                        Hesab yarat
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

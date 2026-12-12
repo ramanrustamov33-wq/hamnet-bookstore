@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{admin/layout}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Müəlliflər</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+    <div th:if="${successMessage}" style="background-color:#d4edda; color:#155724; padding:12px 16px; border-radius:6px; margin-bottom:1rem; border:1px solid #c3e6cb;">
+        <span th:text="${successMessage}"></span>
+    </div>
+
+    <div th:if="${errorMessage}" style="background-color:#f8d7da; color:#721c24; padding:12px 16px; border-radius:6px; margin-bottom:1rem; border:1px solid #f5c6cb;">
+        <span th:text="${errorMessage}"></span>
+    </div>
+    <a href="/dashboard/author/create" style="background-color: #008080;
+          color: white; padding: 8px 16px; border-radius: 5px;
+          text-decoration: none; display: inline-block;">Create</a>
+    <br><br>
+
+    <table class="table">
+        <thead style="background-color: #232f3e; color: white;">
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Foto</th>
+            <th scope="col">Ad</th>
+            <th scope="col">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="author, i : ${authors}">
+            <th th:text="${i.count}" scope="row">1</th>
+            <td>
+                <img th:src="${author.imageUrl}" alt="Author" style="width: 50px; height: 50px; object-fit: cover;">
+            </td>
+            <td th:text="${author.authorName}">Ad</td>
+            <td>
+                <a th:href="'/dashboard/author/update/' + ${author.id}">Update</a>
+                <a th:href="'/dashboard/author/delete/' + ${author.id}" style="color: red">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{admin/layout}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title  layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Title</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+
+    <a href="/dashboard/blog/create"
+       style="background-color: #008080;
+          color: white;
+          padding: 8px 16px;
+          border-radius: 5px;
+          text-decoration: none;
+          display: inline-block;">Create</a>
+    <br>
+    <br>
+
+    <table class="table">
+        <thead style="background-color: #232f3e; color: white;">
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Foto</th>
+            <th scope="col">Başlıq</th>
+            <th scope="col">Məzmun</th>
+            <th scope="col">Kateqoriya</th>
+            <th scope="col">Tarix</th>
+            <th scope="col">Actions</th>
+
+
+
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="blog, i: ${blogs}">
+            <th th:text="${i.count}" scope="row">1</th>
+            <td>
+                <img th:src="${blog.imageUrl}"
+                     style="width: 50px; height: 50px; object-fit: cover;"
+                     alt="Blog Image">
+            </td>
+            <td th:text="${blog.title}">Mark</td>
+            <td th:text="${blog.content}">Mark</td>
+            <td th:text="${blog.category}">Mark</td>
+            <td th:text="${blog.postDate}">Mark</td>
+
+            <td>
+            <a th:href = "'/dashboard/blog/update/' + ${blog.id}">Update</a>
+            <a th:href="'/dashboard/blog/delete/' + ${blog.id}"
+               style="color: red; margin-left: 10px;">Delete</a>
+        </td>
+
+        </tr>
+
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

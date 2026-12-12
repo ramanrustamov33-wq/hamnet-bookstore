@@ -64,6 +64,7 @@ A full stack online bookstore built with Java, Spring Boot and PostgreSQL.
 | `DB_PASSWORD` | none (required) | Database password |
 
 ## Screenshots
+<img width="1893" height="934" alt="image" src="https://github.com/user-attachments/assets/03540f42-9e11-494b-865a-5d1561e2c1e0" />
 
 <img width="1919" height="940" alt="image" src="https://github.com/user-attachments/assets/21425298-d091-4c96-852e-adb3b4cf8781" />
 
